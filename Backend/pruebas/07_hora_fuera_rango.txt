@@ -1,0 +1,18 @@
+PRUEBA 07_hora_fuera_rango
+
+Objetivo: Rechazar una hora con hora mayor a 23.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC123
+1
+1
+24:00
+0
+
+Resultado esperado: Debe mostrar horario invalido.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

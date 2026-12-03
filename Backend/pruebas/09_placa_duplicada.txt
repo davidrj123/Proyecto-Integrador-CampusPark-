@@ -1,0 +1,23 @@
+PRUEBA 09_placa_duplicada
+
+Objetivo: Rechazar una placa que ya esta estacionada, incluso si cambia mayusculas/minusculas.
+
+Entrada para ejecutar:
+2
+3
+2
+abc123
+1
+1
+08:00
+2
+ABC123
+1
+2
+08:10
+0
+
+Resultado esperado: El segundo ingreso debe rechazarse por placa activa duplicada.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

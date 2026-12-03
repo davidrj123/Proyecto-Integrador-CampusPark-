@@ -1,0 +1,21 @@
+PRUEBA 10_plaza_en_mantenimiento
+
+Objetivo: No permitir ingreso a una plaza en mantenimiento.
+
+Entrada para ejecutar:
+2
+3
+5
+1
+1
+2
+ABC123
+1
+1
+08:00
+0
+
+Resultado esperado: El ingreso debe rechazarse porque la plaza esta en mantenimiento.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

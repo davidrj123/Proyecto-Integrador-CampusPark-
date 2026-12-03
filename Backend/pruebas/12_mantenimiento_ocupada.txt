@@ -1,0 +1,21 @@
+PRUEBA 12_mantenimiento_ocupada
+
+Objetivo: No permitir activar mantenimiento en una plaza ocupada.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC123
+1
+1
+08:00
+5
+1
+1
+0
+
+Resultado esperado: Debe rechazar el cambio porque la plaza esta ocupada.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

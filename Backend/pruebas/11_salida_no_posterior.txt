@@ -1,0 +1,21 @@
+PRUEBA 11_salida_no_posterior
+
+Objetivo: Rechazar salida igual a la hora de ingreso.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC123
+1
+1
+08:00
+3
+ABC123
+08:00
+0
+
+Resultado esperado: Debe indicar que la salida debe ser posterior; el vehiculo sigue activo.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

@@ -1,0 +1,18 @@
+PRUEBA 02_placa_corta
+
+Objetivo: Rechazar una placa con menos de 5 caracteres.
+
+Entrada para ejecutar:
+2
+3
+2
+AB12
+1
+1
+08:00
+0
+
+Resultado esperado: Debe mostrar placa invalida y no registrar ingreso.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

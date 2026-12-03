@@ -1,0 +1,18 @@
+PRUEBA 03_placa_larga
+
+Objetivo: Rechazar una placa con mas de 8 caracteres.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC123456
+1
+1
+08:00
+0
+
+Resultado esperado: Debe mostrar placa invalida.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

@@ -1,0 +1,18 @@
+PRUEBA 06_hora_formato_invalido
+
+Objetivo: Rechazar hora en formato H:MM; se exige HH:MM.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC123
+1
+1
+8:00
+0
+
+Resultado esperado: Debe mostrar horario invalido y no registrar el ingreso.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

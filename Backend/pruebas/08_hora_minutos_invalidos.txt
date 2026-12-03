@@ -1,0 +1,18 @@
+PRUEBA 08_hora_minutos_invalidos
+
+Objetivo: Rechazar minutos mayores a 59.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC123
+1
+1
+10:60
+0
+
+Resultado esperado: Debe mostrar horario invalido.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

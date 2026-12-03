@@ -1,0 +1,21 @@
+CASO 14 - CAMBIO DE DIA CON VEHICULO ACTIVO
+Configuracion: 2 pisos, 3 plazas por piso.
+Fecha inicial: 2026-12-01
+
+Entradas por consola (una por linea):
+2
+3
+2026-12-01
+2
+ABC123
+1
+1
+08:00
+10
+2026-12-02
+0
+
+Resultado esperado:
+- El ingreso se acepta.
+- El cambio de fecha se rechaza porque hay un vehiculo activo.
+- La fecha del menu permanece en 2026-12-01.

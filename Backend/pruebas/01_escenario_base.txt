@@ -1,0 +1,45 @@
+PRUEBA 01_escenario_base
+
+Objetivo: Escenario base de la consigna: dos ingresos, duplicado, plaza ocupada, dos salidas, mantenimiento, ocupacion, ranking y cierre.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC123
+1
+1
+08:00
+2
+XYZ777
+2
+3
+08:15
+2
+ABC123
+1
+2
+08:20
+2
+LMN456
+1
+1
+08:25
+3
+XYZ777
+08:45
+3
+ABC123
+09:10
+5
+1
+2
+6
+8
+9
+0
+
+Resultado esperado: Esperado: XYZ777 sale tras 30 min y paga Bs 5; ABC123 sale tras 70 min y paga Bs 8. Total Bs 13, 2 salidas, promedio 50 min, 1 plaza en mantenimiento, 0 ocupadas y ranking ABC123 antes de XYZ777.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

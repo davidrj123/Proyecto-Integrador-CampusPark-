@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#0b1020" name="theme-color"/>
+  <title>
+   CampusPark | Intelligent Parking
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="css/styles.css" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js">
+  </script>
+ </head>
+ <body>
+  <div class="app-shell">
+   <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview">
+     <span class="brand-mark">
+      <i data-lucide="parking-square">
+      </i>
+     </span>
+     <span>
+      <b>
+       campus
+       <span>
+        park
+       </span>
+      </b>
+      <small>
+       SMART MOBILITY
+      </small>
+     </span>
+    </a>
+    <div class="side-label">
+     WORKSPACE
+    </div>
+    <nav class="nav-list">
+     <button class="nav-item active" data-view="overview">
+      <i data-lucide="layout-dashboard">
+      </i>
+      Resumen
+     </button>
+     <button class="nav-item" data-view="parking">
+      <i data-lucide="grid-3x3">
+      </i>
+      Estacionamiento
+     </button>
+     <button class="nav-item" data-view="vehicles">
+      <i data-lucide="car-front">
+      </i>
+      Veh&iacute;culos
+     </button>
+     <button class="nav-item" data-view="analytics">
+      <i data-lucide="chart-no-axes-combined">
+      </i>
+      Estad&iacute;sticas
+     </button>
+     <button class="nav-item" data-view="forecast">
+      <i data-lucide="trending-up">
+      </i>
+      Predicci&oacute;n
+     </button>
+    </nav>
+    <div class="sidebar-bottom">
+     <div class="system-card">
+      <span class="pulse">
+      </span>
+      <div>
+       <b>
+        Sistema operativo
+       </b>
+       <small>
+        Modo demostraci&oacute;n
+       </small>
+      </div>
+      <i data-lucide="radio-tower">
+      </i>
+     </div>
+     <div class="profile">
+      <div class="avatar">
+       CP
+      </div>
+      <div>
+       <b>
+        CampusPark Admin
+       </b>
+       <small>
+        Operador del sistema
+       </small>
+      </div>
+      <button class="icon-btn" title="Configuraci&oacute;n">
+       <i data-lucide="settings">
+       </i>
+      </button>
+     </div>
+    </div>
+   </aside>
+   <main class="main-area">
+    <header class="topbar">
+     <button class="icon-btn mobile-menu" id="menuToggle">
+      <i data-lucide="menu">
+      </i>
+     </button>
+     <div class="breadcrumb">
+      CampusPark
+      <span>
+       /
+      </span>
+      <b id="crumb">
+       Resumen
+      </b>
+     </div>
+     <div class="top-actions">
+      <div class="live-pill">
+       <span class="pulse">
+       </span>
+       EN VIVO
+      </div>
+      <div class="date-chip">
+       <i data-lucide="calendar-days">
+       </i>
+       <span id="todayLabel">
+        02 dic 2026
+       </span>
+      </div>
+      <button class="icon-btn notification" title="Notificaciones">
+       <i data-lucide="bell">
+       </i>
+       <em>
+       </em>
+      </button>
+     </div>
+    </header>
+    <div class="content-wrap">
+     <section class="view active" id="view-overview">
+      <div class="page-heading">
+       <div>
+        <div class="eyebrow">
+         CENTRO DE CONTROL
+         <span>
+          &bull;
+         </span>
+         UNIVERSIDAD
+        </div>
+        <h1>
+         Resumen general
+        </h1>
+        <p>
+         Supervisa la operaci&oacute;n y comprende el comportamiento del estacionamiento.
+        </p>
+       </div>
+       <div class="heading-actions">
+        <button class="btn btn-quiet" id="exportBtn">
+         <i data-lucide="download">
+         </i>
+         Exportar resumen
+        </button>
+        <button class="btn btn-primary" data-open-modal="entry">
+         <i data-lucide="plus">
+         </i>
+         Registrar ingreso
+        </button>
+       </div>
+      </div>
+      <div class="demo-banner">
+       <i data-lucide="info">
+       </i>
+       <span>
+        <b>Conectando con el programa C++…</b> Si este aviso no cambia, ejecuta <code>node api/server.js</code> y abre http://localhost:3000.
+       </span>
+       <button aria-label="Cerrar" id="dismissBanner">
+        <i data-lucide="x">
+        </i>
+       </button>
+      </div>
+      <div class="kpi-grid">
+       <article class="kpi-card">
+        <div class="kpi-top">
+         <span>
+          Ocupaci&oacute;n actual
+         </span>
+         <span class="kpi-icon cyan">
+          <i data-lucide="car-front">
+          </i>
+         </span>
+        </div>
+        <div class="kpi-value">
+         <strong class="count-up" data-count="18" id="occupiedKpi">—</strong>
+         <span>
+          / 24 plazas
+         </span>
+        </div>
+        <div class="kpi-foot">
+         <div class="progress">
+          <span id="occupancyBar" style="width:0%">
+          </span>
+         </div>
+         <b id="occupancyPct">
+          75%
+         </b>
+        </div>
+        <small class="muted">
+         6 espacios disponibles
+        </small>
+       </article>
+       <article class="kpi-card">
+        <div class="kpi-top">
+         <span>
+          Ingresos del d&iacute;a
+         </span>
+         <span class="kpi-icon violet">
+          <i data-lucide="wallet">
+          </i>
+         </span>
+        </div>
+        <div class="kpi-value">
+         <strong class="count-up" data-count="146" data-prefix="Bs " id="revenueKpi">—</strong>
+        </div>
+        <div class="trend positive">
+         <i data-lucide="trending-up">
+         </i>
+         +8.4%
+         <span>
+          vs. d&iacute;a anterior
+         </span>
+        </div>
+        <small class="muted">
+         Recaudaci&oacute;n acumulada
+        </small>
+       </article>
+       <article class="kpi-card">
+        <div class="kpi-top">
+         <span>
+          Salidas registradas
+         </span>
+         <span class="kpi-icon amber">
+          <i data-lucide="log-out">
+          </i>
+         </span>
+        </div>
+        <div class="kpi-value">
+         <strong class="count-up" data-count="32" id="exitsKpi">—</strong>
+         <span>
+          veh&iacute;culos
+         </span>
+        </div>
+        <div class="trend positive">
+         <i data-lucide="activity">
+         </i>
+         Operaci&oacute;n estable
+        </div>
+        <small class="muted">
+         Durante la fecha seleccionada
+        </small>
+       </article>
+       <article class="kpi-card">
+        <div class="kpi-top">
+         <span>
+          Estad&iacute;a promedio
+         </span>
+         <span class="kpi-icon green">
+          <i data-lucide="clock-3">
+          </i>
+         </span>
+        </div>
+        <div class="kpi-value">
+         <strong class="count-up" data-count="74" id="avgKpi">—</strong>
+         <span>
+          minutos
+         </span>
+        </div>
+        <div class="trend neutral">
+         <i data-lucide="minus">
+         </i>
+         Dentro del rango
+        </div>
+        <small class="muted">
+         Tiempo medio por veh&iacute;culo
+        </small>
+       </article>
+      </div>
+      <div class="dashboard-grid">
+       <article class="panel occupancy-panel">
+        <div class="panel-head">
+         <div>
+          <h2>
+           Ocupaci&oacute;n por piso
+          </h2>
+          <p>
+           Distribuci&oacute;n de plazas en tiempo real
+          </p>
+         </div>
+         <button class="text-action" data-go="parking">
+          Ver mapa
+          <i data-lucide="arrow-up-right">
+          </i>
+         </button>
+        </div>
+        <div class="floor-bars" id="floorBars">
+        </div>
+        <div class="legend">
+         <span>
+          <i class="dot occupied">
+          </i>
+          Ocupadas
+         </span>
+         <span>
+          <i class="dot free">
+          </i>
+          Disponibles
+         </span>
+         <span>
+          <i class="dot maint">
+          </i>
+          Mantenimiento
+         </span>
+        </div>
+       </article>
+       <article class="panel trend-panel">
+        <div class="panel-head">
+         <div>
+          <h2>
+           Actividad semanal
+          </h2>
+          <p>
+           Entradas y salidas por d&iacute;a
+          </p>
+         </div>
+         <div class="select-wrap">
+          <select id="activityRange">
+           <option value="7">
+            &Uacute;ltimos 7 d&iacute;as
+           </option>
+           <option value="14">
+            &Uacute;ltimos 14 d&iacute;as
+           </option>
+          </select>
+          <i data-lucide="chevron-down">
+          </i>
+         </div>
+        </div>
+        <div class="chart-box">
+         <canvas id="activityChart">
+         </canvas>
+        </div>
+        <div class="chart-legend">
+         <span>
+          <i class="line-key cyan-key">
+          </i>
+          Entradas
+         </span>
+         <span>
+          <i class="line-key purple-key">
+          </i>
+          Salidas
+         </span>
+        </div>
+       </article>
+       <article class="panel recent-panel">
+        <div class="panel-head">
+         <div>
+          <h2>
+           Movimientos recientes
+          </h2>
+          <p>
+           &Uacute;ltimas operaciones registradas
+          </p>
+         </div>
+         <button class="text-action" data-go="vehicles">
+          Ver todos
+          <i data-lucide="arrow-up-right">
+          </i>
+         </button>
+        </div>
+        <div class="table-wrap">
+         <table>
+          <thead>
+           <tr>
+            <th>
+             VEH&Iacute;CULO
+            </th>
+            <th>
+             EVENTO
+            </th>
+            <th>
+             HORA
+            </th>
+            <th>
+             ESTADO
+            </th>
+           </tr>
+          </thead>
+          <tbody id="recentRows">
+          </tbody>
+         </table>
+        </div>
+       </article>
+       <article class="panel insight-panel">
+        <div class="panel-head">
+         <div>
+          <h2>
+           Insight operativo
+          </h2>
+          <p>
+           Lectura r&aacute;pida de los datos
+          </p>
+         </div>
+         <span class="insight-icon">
+          <i data-lucide="sparkles">
+          </i>
+         </span>
+        </div>
+        <div class="insight-main">
+         <span class="insight-label">
+          PATR&Oacute;N DETECTADO
+         </span>
+         <h3>
+          Mayor actividad entre
+          <em>
+           08:00 y 10:00
+          </em>
+         </h3>
+         <p>
+          La franja matutina concentra una parte importante de los ingresos. Conviene priorizar la disponibilidad y el control de acceso durante ese periodo.
+         </p>
+        </div>
+        <button class="text-action" data-go="analytics">
+         Explorar estad&iacute;sticas
+         <i data-lucide="arrow-right">
+         </i>
+        </button>
+       </article>
+      </div>
+     </section>
+     <section class="view" id="view-parking">
+      <div class="page-heading">
+       <div>
+        <div class="eyebrow">
+         OPERACI&Oacute;N
+         <span>
+          &bull;
+         </span>
+         DISTRIBUCI&Oacute;N
+        </div>
+        <h1>
+         Mapa del estacionamiento
+        </h1>
+        <p>
+         Consulta el estado de cada plaza por nivel.
+        </p>
+       </div>
+       <div class="heading-actions">
+        <span class="status-tag">
+         <i class="pulse">
+         </i>
+         Estado actualizado
+        </span>
+       </div>
+      </div>
+      <div class="panel parking-toolbar">
+       <div>
+        <b>
+         Campus Central
+        </b>
+        <small>
+         2 niveles &middot; 12 plazas por nivel
+        </small>
+       </div>
+       <div class="floor-tabs">
+        <button class="floor-tab active" data-floor="0">
+         Piso 01
+        </button>
+        <button class="floor-tab" data-floor="1">
+         Piso 02
+        </button>
+       </div>
+      </div>
+      <div class="parking-layout">
+       <article class="panel parking-map-panel">
+        <div class="panel-head">
+         <div>
+          <h2 id="floorTitle">
+           Piso 01
+          </h2>
+          <p>
+           Selecciona una plaza para consultar su estado
+          </p>
+         </div>
+         <div class="legend compact">
+          <span>
+           <i class="dot occupied">
+           </i>
+           Ocupada
+          </span>
+          <span>
+           <i class="dot free">
+           </i>
+           Libre
+          </span>
+          <span>
+           <i class="dot maint">
+           </i>
+           Mantenimiento
+          </span>
+         </div>
+        </div>
+        <div class="parking-grid" id="parkingGrid">
+        </div>
+        <div class="map-foot">
+         <i data-lucide="info">
+         </i>
+         La selecci&oacute;n de plazas es ilustrativa en este prototipo de interfaz.
+        </div>
+       </article>
+       <aside class="panel spot-detail" id="spotDetail">
+        <div class="detail-empty">
+         <span>
+          <i data-lucide="mouse-pointer-click">
+          </i>
+         </span>
+         <h3>
+          Selecciona una plaza
+         </h3>
+         <p>
+          La informaci&oacute;n del espacio aparecer&aacute; aqu&iacute;.
+         </p>
+        </div>
+       </aside>
+      </div>
+     </section>
+     <section class="view" id="view-vehicles">
+      <div class="page-heading">
+       <div>
+        <div class="eyebrow">
+         OPERACI&Oacute;N
+         <span>
+          &bull;
+         </span>
+         REGISTROS
+        </div>
+        <h1>
+         Control de veh&iacute;culos
+        </h1>
+        <p>
+         Consulta los movimientos y el estado de los veh&iacute;culos.
+        </p>
+       </div>
+       <button class="btn btn-primary" data-open-modal="entry">
+        <i data-lucide="plus">
+        </i>
+        Registrar ingreso
+       </button>
+      </div>
+      <article class="panel">
+       <div class="table-toolbar">
+        <div class="search-box">
+         <i data-lucide="search">
+         </i>
+         <input id="vehicleSearch" placeholder="Buscar por placa o ubicaci&oacute;n..."/>
+        </div>
+        <div class="filter-wrap">
+         <i data-lucide="list-filter">
+         </i>
+         <select id="vehicleFilter">
+          <option value="all">
+           Todos los movimientos
+          </option>
+          <option value="active">
+           En estacionamiento
+          </option>
+          <option value="exit">
+           Salidas registradas
+          </option>
+         </select>
+        </div>
+       </div>
+       <div class="table-wrap">
+        <table class="full-table">
+         <thead>
+          <tr>
+           <th>
+            PLACA
+           </th>
+           <th>
+            UBICACI&Oacute;N
+           </th>
+           <th>
+            INGRESO
+           </th>
+           <th>
+            DURACI&Oacute;N
+           </th>
+           <th>
+            IMPORTE
+           </th>
+           <th>
+            ESTADO
+           </th>
+          </tr>
+         </thead>
+         <tbody id="vehicleRows">
+         </tbody>
+        </table>
+       </div>
+      </article>
+     </section>
+     <section class="view" id="view-analytics">
+      <div class="page-heading">
+       <div>
+        <div class="eyebrow">
+         INTELIGENCIA
+         <span>
+          &bull;
+         </span>
+         ESTAD&Iacute;STICA
+        </div>
+        <h1>
+         An&aacute;lisis estad&iacute;stico
+        </h1>
+        <p>
+         Indicadores descriptivos y probabil&iacute;sticos derivados de las estad&iacute;as.
+        </p>
+       </div>
+       <div class="heading-actions">
+        <span class="data-note">
+         <i data-lucide="database">
+         </i>
+         Sin datos del programa C++
+        </span>
+       </div>
+      </div>
+      <div class="demo-banner">
+       <i data-lucide="info">
+       </i>
+       <span>
+        Conectando con el programa C++…
+       </span>
+      </div>
+      <div class="stats-grid">
+       <article class="stat-card">
+        <span>
+         Media de estad&iacute;a
+        </span>
+        <strong>
+         <span class="count-up" data-count="74.2" data-decimals="1">—</span>
+         <small>
+          min
+         </small>
+        </strong>
+        <p>
+         Promedio aritm&eacute;tico
+        </p>
+       </article>
+       <article class="stat-card">
+        <span>
+         Mediana
+        </span>
+        <strong>
+         <span class="count-up" data-count="68">—</span>
+         <small>
+          min
+         </small>
+        </strong>
+        <p>
+         Valor central ordenado
+        </p>
+       </article>
+       <article class="stat-card">
+        <span>
+         Moda
+        </span>
+        <strong>
+         <span class="count-up" data-count="60">—</span>
+         <small>
+          min
+         </small>
+        </strong>
+        <p>
+         Duraci&oacute;n m&aacute;s frecuente
+        </p>
+       </article>
+       <article class="stat-card">
+        <span>
+         Desv. est&aacute;ndar
+        </span>
+        <strong>
+         <span class="count-up" data-count="31.6" data-decimals="1">—</span>
+         <small>
+          min
+         </small>
+        </strong>
+        <p>
+         Dispersi&oacute;n poblacional
+        </p>
+       </article>
+      </div>
+      <div class="analytics-grid">
+       <article class="panel">
+        <div class="panel-head">
+         <div>
+          <h2>
+           Distribuci&oacute;n de estad&iacute;as
+          </h2>
+          <p>
+           Frecuencia por intervalo de duraci&oacute;n
+          </p>
+         </div>
+        </div>
+        <div class="chart-box tall">
+         <canvas id="durationChart">
+         </canvas>
+        </div>
+       </article>
+       <article class="panel probability-panel">
+        <div class="panel-head">
+         <div>
+          <h2>
+           Probabilidades emp&iacute;ricas
+          </h2>
+          <p>
+           Proporci&oacute;n de estad&iacute;as observadas
+          </p>
+         </div>
+        </div>
+        <div class="prob-item">
+         <div>
+          <span>
+           M&aacute;s de 60 minutos
+          </span>
+          <b class="count-up" data-count="62.5" data-decimals="1" data-suffix="%">—</b>
+         </div>
+         <div class="progress">
+          <span style="width:62.5%">
+          </span>
+         </div>
+        </div>
+        <div class="prob-item">
+         <div>
+          <span>
+           M&aacute;s de 120 minutos
+          </span>
+          <b class="count-up" data-count="18.8" data-decimals="1" data-suffix="%">—</b>
+         </div>
+         <div class="progress purple-progress">
+          <span style="width:18.8%">
+          </span>
+         </div>
+        </div>
+        <div class="method-note">
+         <i data-lucide="calculator">
+         </i>
+         <span>
+          Estimaci&oacute;n emp&iacute;rica: frecuencia del evento dividida entre el total de observaciones.
+         </span>
+        </div>
+        <div class="method-note">
+         <i data-lucide="sigma">
+         </i>
+         <span>
+          El modelo binomial y la aproximaci&oacute;n normal requieren interpretar sus supuestos estad&iacute;sticos.
+         </span>
+        </div>
+       </article>
+      </div>
+      <article class="panel methodology">
+       <div class="panel-head">
+        <div>
+         <h2>
+          Metodolog&iacute;a aplicada
+         </h2>
+         <p>
+          Qu&eacute; calcula el motor estad&iacute;stico y c&oacute;mo interpretarlo
+         </p>
+        </div>
+       </div>
+       <div class="method-grid">
+        <div>
+         <span class="method-number">
+          01
+         </span>
+         <b>
+          Descriptiva
+         </b>
+         <p>
+          Media, mediana, moda, m&iacute;nimo, m&aacute;ximo, varianza y desviaci&oacute;n est&aacute;ndar poblacional.
+         </p>
+        </div>
+        <div>
+         <span class="method-number">
+          02
+         </span>
+         <b>
+          Frecuencias
+         </b>
+         <p>
+          Clasificaci&oacute;n de duraciones en cinco intervalos para observar la concentraci&oacute;n de estad&iacute;as.
+         </p>
+        </div>
+        <div>
+         <span class="method-number">
+          03
+         </span>
+         <b>
+          Probabilidad
+         </b>
+         <p>
+          Estimaciones emp&iacute;ricas para estad&iacute;as superiores a 60 y 120 minutos; modelo binomial para k &eacute;xitos.
+         </p>
+        </div>
+        <div>
+         <span class="method-number">
+          04
+         </span>
+         <b>
+          Distribuci&oacute;n normal
+         </b>
+         <p>
+          Aproximaci&oacute;n basada en media y desviaci&oacute;n est&aacute;ndar; no implica una prueba de normalidad.
+         </p>
+        </div>
+       </div>
+      </article>
+     </section>
+     <section class="view" id="view-forecast">
+      <div class="page-heading">
+       <div>
+        <div class="eyebrow">
+         INTELIGENCIA
+         <span>
+          &bull;
+         </span>
+         PROYECCI&Oacute;N
+        </div>
+        <h1>
+         Predicci&oacute;n de demanda
+        </h1>
+        <p>
+         Proyecci&oacute;n orientativa de salidas mediante regresi&oacute;n lineal.
+        </p>
+       </div>
+       <span class="model-pill">
+        <i data-lucide="activity">
+        </i>
+        REGRESI&Oacute;N LINEAL
+       </span>
+      </div>
+      <div class="forecast-hero">
+       <div>
+        <span class="forecast-label">
+         SALIDAS ESTIMADAS &middot; PR&Oacute;XIMO D&Iacute;A
+        </span>
+        <div class="forecast-number">
+         <span class="count-up" data-count="35">—</span>
+         <small>
+          veh&iacute;culos
+         </small>
+        </div>
+        <p>
+         Sin datos del programa C++ todavía.
+        </p>
+       </div>
+       <div class="forecast-icon">
+        <i data-lucide="chart-no-axes-combined">
+        </i>
+       </div>
+      </div>
+      <div class="analytics-grid">
+       <article class="panel">
+        <div class="panel-head">
+         <div>
+          <h2>
+           Hist&oacute;rico y tendencia
+          </h2>
+          <p>
+           Salidas observadas frente a ajuste lineal
+          </p>
+         </div>
+        </div>
+        <div class="chart-box tall">
+         <canvas id="forecastChart">
+         </canvas>
+        </div>
+       </article>
+       <article class="panel model-panel">
+        <div class="panel-head">
+         <div>
+          <h2>
+           Lectura del modelo
+          </h2>
+          <p>
+           Regresi&oacute;n de m&iacute;nimos cuadrados
+          </p>
+         </div>
+        </div>
+        <div class="model-equation">
+         &ycirc; = a + bx
+        </div>
+        <div class="model-row">
+         <span>
+          Pendiente (b)
+         </span>
+         <b>
+          +2.1
+         </b>
+        </div>
+        <div class="model-row">
+         <span>
+          Interpretaci&oacute;n
+         </span>
+         <b class="positive-text">
+          Tendencia creciente
+         </b>
+        </div>
+        <div class="model-row">
+         <span>
+          Variable dependiente
+         </span>
+         <b>
+          Salidas por d&iacute;a
+         </b>
+        </div>
+        <div class="model-row">
+         <span>
+          Horizonte
+         </span>
+         <b>
+          1 d&iacute;a
+         </b>
+        </div>
+        <div class="method-note warning-note">
+         <i data-lucide="alert-triangle">
+         </i>
+         <span>
+          La regresi&oacute;n extrapola la tendencia observada. No contempla calendario acad&eacute;mico, feriados ni eventos externos.
+         </span>
+        </div>
+       </article>
+      </div>
+     </section>
+    </div>
+    <footer class="footer">
+     <span>
+      &copy; 2026 CampusPark &middot; Proyecto Integrador
+     </span>
+     <span>
+      Dise&ntilde;ado para movilidad universitaria
+      <i data-lucide="heart">
+      </i>
+     </span>
+    </footer>
+   </main>
+  </div>
+  <div class="modal-backdrop" id="entryModal">
+   <div class="modal">
+    <div class="modal-head">
+     <div>
+      <span class="eyebrow">
+       OPERACI&Oacute;N
+      </span>
+      <h2>
+       Registrar ingreso
+      </h2>
+      <p>
+       Introduce los datos del veh&iacute;culo para el entorno demostrativo.
+      </p>
+     </div>
+     <button class="icon-btn" id="closeModal">
+      <i data-lucide="x">
+      </i>
+     </button>
+    </div>
+    <form id="entryForm">
+     <label>
+      Placa
+      <input id="plateInput" maxlength="8" minlength="5" pattern="[A-Za-z0-9]{5,8}" placeholder="Ej. ABC123" required=""/>
+     </label>
+     <div class="form-row">
+      <label>
+       Piso
+       <select id="floorInput">
+        <option value="1">
+         Piso 01
+        </option>
+        <option value="2">
+         Piso 02
+        </option>
+       </select>
+      </label>
+      <label>
+       Plaza
+       <select id="spaceInput">
+        <option value="1">
+         Plaza 01
+        </option>
+        <option value="2">
+         Plaza 02
+        </option>
+        <option value="3">
+         Plaza 03
+        </option>
+        <option value="4">
+         Plaza 04
+        </option>
+        <option value="5">
+         Plaza 05
+        </option>
+        <option value="6">
+         Plaza 06
+        </option>
+        <option value="7">
+         Plaza 07
+        </option>
+        <option value="8">
+         Plaza 08
+        </option>
+        <option value="9">
+         Plaza 09
+        </option>
+        <option value="10">
+         Plaza 10
+        </option>
+        <option value="11">
+         Plaza 11
+        </option>
+        <option value="12">
+         Plaza 12
+        </option>
+       </select>
+      </label>
+     </div>
+     <label>
+      Hora de ingreso
+      <input id="timeInput" required="" type="time" value="10:30"/>
+     </label>
+     <div class="form-actions">
+      <button class="btn btn-quiet" id="cancelModal" type="button">
+       Cancelar
+      </button>
+      <button class="btn btn-primary" type="submit">
+       Guardar ingreso
+       <i data-lucide="arrow-right">
+       </i>
+      </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div class="toast" id="toast">
+   <i data-lucide="check-circle-2">
+   </i>
+   <span id="toastText">
+    Operaci&oacute;n completada
+   </span>
+  </div>
+  <script src="js/app.js">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,18 @@
+PRUEBA 05_piso_fuera_rango
+
+Objetivo: Rechazar un piso que no existe.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC123
+3
+1
+08:00
+0
+
+Resultado esperado: Debe rechazar el piso/plaza fuera de rango.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida

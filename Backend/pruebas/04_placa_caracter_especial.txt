@@ -1,0 +1,18 @@
+PRUEBA 04_placa_caracter_especial
+
+Objetivo: Rechazar placa con simbolos.
+
+Entrada para ejecutar:
+2
+3
+2
+ABC-123
+1
+1
+08:00
+0
+
+Resultado esperado: Debe mostrar placa invalida.
+
+Resultado observado: ______________________________
+Estado: [ ] Aprobada  [ ] Fallida
